@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +21,13 @@
             --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             --radius: 16px;
         }
-        * { margin:0; padding:0; box-sizing:border-box; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Inter', system-ui, sans-serif;
             background: var(--bg);
@@ -28,313 +35,518 @@
             min-height: 100vh;
             line-height: 1.6;
         }
-        .container { max-width:1200px; margin:0 auto; padding:0 16px; }
-        header { padding:4rem 0 3rem; text-align:center; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        header {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
         h1 {
             font-size: clamp(2.2rem, 6vw, 3.5rem);
-            font-weight:800;
-            margin-bottom:1rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
             background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .subtitle { font-size: clamp(1rem, 3vw, 1.3rem); color:var(--text-muted); max-width:620px; margin:0 auto; }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
         .email-card {
-            background:var(--card);
-            border-radius:var(--radius);
-            border:1px solid var(--border);
-            padding: clamp(1.5rem,5vw,3rem) clamp(1rem,4vw,2.5rem);
-            margin:0 auto 3rem;
-            max-width:800px;
-            box-shadow:var(--shadow);
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+            margin: 0 auto 3rem;
+            max-width: 800px;
+            box-shadow: var(--shadow);
         }
+
         .email-display {
-            background:#f1f5f9;
-            border-radius:var(--radius);
-            padding:1.5rem;
-            margin:2rem 0;
-            font-size: clamp(1.2rem,4vw,1.6rem);
-            font-weight:700;
-            border:2px dashed var(--accent);
-            display:flex;
-            flex-direction:column;
-            gap:1rem;
-            text-align:center;
+            background: #f1f5f9;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            font-weight: 700;
+            border: 2px dashed var(--accent);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
         }
+
         .btn {
-            display:inline-flex; align-items:center; justify-content:center;
-            padding:0.9rem 1.8rem; font-size:1.05rem; font-weight:600;
-            border-radius:12px; cursor:pointer; transition:all 0.3s;
-            border:none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 1.8rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
         }
+
         .btn-primary {
-            background:linear-gradient(135deg,var(--accent),var(--accent-dark));
-            color:white; box-shadow:0 8px 20px rgba(59,130,246,0.25); width:100%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+            width: 100%;
         }
-        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(59,130,246,0.35); }
-        .btn-copy { background:#eff6ff; color:var(--accent); border:1px solid #bfdbfe; }
-        .btn-copy:hover { background:#dbeafe; }
-        .inbox-section { margin:2rem 0 4rem; }
-        .inbox-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem; }
-        .inbox-title { font-size: clamp(1.5rem,5vw,2rem); font-weight:700; }
-        .refresh-btn { background:#f1f5f9; color:var(--text-muted); border:1px solid var(--border); padding:0.6rem 1.2rem; border-radius:12px; }
-        .refresh-btn:hover { background:#e2e8f0; color:var(--text); }
-        .message-list { display:flex; flex-direction:column; gap:1rem; }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-copy {
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-copy:hover {
+            background: #dbeafe;
+        }
+
+        .inbox-section {
+            margin: 2rem 0 4rem;
+        }
+
+        .inbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .inbox-title {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+        }
+
+        .refresh-btn {
+            background: #f1f5f9;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+        }
+
+        .refresh-btn:hover {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
         .message {
-            background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
-            padding:1.25rem; cursor:pointer; transition:all 0.25s;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.25s;
         }
-        .message:hover { border-color:var(--accent); transform:translateY(-3px); box-shadow:0 12px 30px rgba(59,130,246,0.08); }
-        .message-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.75rem; }
-        .from { font-weight:600; color:#1e293b; }
-        .date { color:var(--text-muted); font-size:0.9rem; }
-        .subject { font-weight:600; margin-bottom:0.5rem; }
-        .preview { color:var(--text-muted); }
+
+        .message:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.08);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .from {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .subject {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .preview {
+            color: var(--text-muted);
+        }
+
         #email-viewer {
-            position:fixed; inset:0; background:rgba(248,250,252,0.98);
-            backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center;
-            z-index:1000; padding:1rem; overflow-y:auto;
+            position: fixed;
+            inset: 0;
+            background: rgba(248, 250, 252, 0.98);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+            overflow-y: auto;
         }
+
         .viewer-content {
-            background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
-            width:100%; max-width:960px; max-height:95vh; overflow-y:auto;
-            padding: clamp(1.5rem,5vw,2.5rem); box-shadow:var(--shadow); position:relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 960px;
+            max-height: 95vh;
+            overflow-y: auto;
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            box-shadow: var(--shadow);
+            position: relative;
         }
+
         .close-btn {
-            position:absolute; top:1rem; right:1rem;
-            background:#fee2e2; color:var(--danger); border:none;
-            width:44px; height:44px; border-radius:50%; font-size:1.6rem; cursor:pointer;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
         }
-        .close-btn:hover { background:#fecaca; }
-        .loading, .no-email, .error-box {
-            text-align:center; color:var(--text-muted); padding:2rem 1rem;
+
+        .close-btn:hover {
+            background: #fecaca;
         }
+
+        .loading,
+        .no-email,
         .error-box {
-            color:#dc2626; background:#fef2f2; border:1px solid #fecaca;
-            border-radius:12px; padding:1.2rem; margin:1rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem 1rem;
         }
+
+        .error-box {
+            color: #dc2626;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        /* ===============================
+   EMAIL CONTENT RESPONSIVE FIX
+=============================== */
+
+        #email-content {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        /* Force tables responsive */
+        #email-content table {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Fix cells */
+        #email-content td,
+        #email-content th {
+            max-width: 100% !important;
+            word-break: break-word;
+            box-sizing: border-box;
+        }
+
+        /* Images */
+        #email-content img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+        }
+
+        /* Prevent overflow */
+        #email-content * {
+            max-width: 100% !important;
+        }
+
+        /* Mobile tuning */
+        @media (max-width: 600px) {
+
+            #email-content {
+                font-size: 14px;
+            }
+
+            #email-content td {
+                padding: 8px !important;
+            }
+
+            #email-content table {
+                min-width: unset !important;
+            }
+        }
+
         @media (min-width:480px) {
-            .email-display { flex-direction:row; justify-content:space-between; text-align:left; }
-            .btn-primary { width:auto; }
+            .email-display {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+
+            .btn-primary {
+                width: auto;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <header>
-        <h1>InstantShield Mail</h1>
-        <p class="subtitle">Create secure, private disposable email addresses instantly — no sign-up, no tracking, fully anonymous.</p>
-    </header>
+    <div class="container">
+        <header>
+            <h1>InstantShield Mail</h1>
+            <p class="subtitle">Create secure, private disposable email addresses instantly — no sign-up, no tracking,
+                fully anonymous.</p>
+        </header>
 
-    <div class="email-card">
-        <div style="text-align:center; margin-bottom:2rem;">
-            <button id="generate-btn" class="btn btn-primary">Generate New Disposable Email</button>
+        <div class="email-card">
+            <div style="text-align:center; margin-bottom:2rem;">
+                <button id="generate-btn" class="btn btn-primary">Generate New Disposable Email</button>
+            </div>
+            <div id="email-display" class="email-display" style="display:none;">
+                <span id="email-text"></span>
+                <button id="copy-btn" class="btn btn-copy">Copy Email</button>
+            </div>
+            <div id="status" style="text-align:center; min-height:1.5rem;"></div>
         </div>
-        <div id="email-display" class="email-display" style="display:none;">
-            <span id="email-text"></span>
-            <button id="copy-btn" class="btn btn-copy">Copy Email</button>
-        </div>
-        <div id="status" style="text-align:center; min-height:1.5rem;"></div>
-    </div>
 
-    <div class="inbox-section">
-        <div class="inbox-header">
-            <h2 class="inbox-title">Your Inbox</h2>
-            <button class="refresh-btn" id="refresh-btn">↻ Refresh</button>
-        </div>
-        <div id="message-list" class="message-list">
-            <div class="no-email">Generating your disposable email...</div>
-        </div>
-    </div>
-</div>
-
-<!-- Email Viewer Modal -->
-<div id="email-viewer">
-    <div class="viewer-content">
-        <button class="close-btn" id="close-viewer">×</button>
-        <h2 style="margin-bottom:1.75rem;">Email Details</h2>
-        <div><strong>From:</strong> <span id="viewer-from"></span></div>
-        <div><strong>Subject:</strong> <span id="viewer-subject"></span></div>
-        <div><strong>Received:</strong> <span id="viewer-date"></span></div>
-        <div id="email-content" style="margin-top:1.5rem;">
-            <div class="loading">Loading message...</div>
+        <div class="inbox-section">
+            <div class="inbox-header">
+                <h2 class="inbox-title">Your Inbox</h2>
+                <button class="refresh-btn" id="refresh-btn">↻ Refresh</button>
+            </div>
+            <div id="message-list" class="message-list">
+                <div class="no-email">Generating your disposable email...</div>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-const apiBase = 'https://api.mail.tm';
-let emailAddr = '';
-let password = '';
-let authToken = '';
-let refreshTimer;
+    <!-- Email Viewer Modal -->
+    <div id="email-viewer">
+        <div class="viewer-content">
+            <button class="close-btn" id="close-viewer">×</button>
+            <h2 style="margin-bottom:1.75rem;">Email Details</h2>
+            <div><strong>From:</strong> <span id="viewer-from"></span></div>
+            <div><strong>Subject:</strong> <span id="viewer-subject"></span></div>
+            <div><strong>Received:</strong> <span id="viewer-date"></span></div>
+            <div id="email-content" style="margin-top:1.5rem;">
+                <div class="loading">Loading message...</div>
+            </div>
+        </div>
+    </div>
 
-const randomStr = len => Math.random().toString(36).substring(2, len + 2);
+    <script>
+        const apiBase = 'https://api.mail.tm';
+        let emailAddr = '';
+        let password = '';
+        let authToken = '';
+        let refreshTimer;
 
-const fallbackDomains = ['virgilian.com', 'examplemail.org', 'tempmail.run'];
+        const randomStr = len => Math.random().toString(36).substring(2, len + 2);
 
-async function safeFetch(url, options = {}) {
-    try {
-        const res = await fetch(url, options);
-        if (!res.ok) {
-            let text = await res.text().catch(() => '');
-            throw new Error(`API ${res.status}: ${text || res.statusText}`);
-        }
-        const text = await res.text();
-        if (!text.trim()) throw new Error('Empty response from server');
-        try {
-            return JSON.parse(text);
-        } catch {
-            throw new Error('Server returned invalid data');
-        }
-    } catch (err) {
-        throw new Error(err.message.includes('fetch') ? 'Network error - check internet' : err.message);
-    }
-}
+        const fallbackDomains = ['virgilian.com', 'examplemail.org', 'tempmail.run'];
 
-async function getDomain() {
-    try {
-        const data = await safeFetch(`${apiBase}/domains`);
-        return data['hydra:member']?.[0]?.domain || fallbackDomains[0];
-    } catch {
-        return fallbackDomains[Math.floor(Math.random() * fallbackDomains.length)];
-    }
-}
-
-async function createDisposableEmail() {
-    const status = document.getElementById('status');
-    const btn = document.getElementById('generate-btn');
-    btn.disabled = true;
-    status.innerHTML = 'Creating secure email...';
-
-    try {
-        const domain = await getDomain();
-        const username = randomStr(10).toLowerCase();
-        emailAddr = `${username}@${domain}`;
-        password = randomStr(16);
-
-        await safeFetch(`${apiBase}/accounts`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ address: emailAddr, password })
-        });
-
-        const tokenData = await safeFetch(`${apiBase}/token`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ address: emailAddr, password })
-        });
-
-        authToken = tokenData.token;
-
-        document.getElementById('email-text').textContent = emailAddr;
-        document.getElementById('email-display').style.display = 'flex';
-        status.textContent = 'Ready! Waiting for emails...';
-        
-        clearInterval(refreshTimer);
-        refreshTimer = setInterval(loadInbox, 6000);
-        loadInbox();
-
-    } catch (err) {
-        status.innerHTML = `<br>Please try again.</div>`;
-    } finally {
-        btn.disabled = false;
-    }
-}
-
-async function loadInbox() {
-    if (!authToken) return;
-
-    const list = document.getElementById('message-list');
-
-    try {
-        const data = await safeFetch(`${apiBase}/messages?page=1&limit=15`, {
-            headers: { 'Authorization': `Bearer ${authToken}` }
-        });
-
-        const messages = data['hydra:member'] || [];
-
-        list.innerHTML = '';
-
-        if (messages.length === 0) {
-            list.innerHTML = '<div class="no-email">No messages yet. Keep this page open.</div>';
-            return;
+        async function safeFetch(url, options = {}) {
+            try {
+                const res = await fetch(url, options);
+                if (!res.ok) {
+                    let text = await res.text().catch(() => '');
+                    throw new Error(`API ${res.status}: ${text || res.statusText}`);
+                }
+                const text = await res.text();
+                if (!text.trim()) throw new Error('Empty response from server');
+                try {
+                    return JSON.parse(text);
+                } catch {
+                    throw new Error('Server returned invalid data');
+                }
+            } catch (err) {
+                throw new Error(err.message.includes('fetch') ? 'Network error - check internet' : err.message);
+            }
         }
 
-        messages.forEach(msg => {
-            const div = document.createElement('div');
-            div.className = 'message';
-            div.innerHTML = `
+        async function getDomain() {
+            try {
+                const data = await safeFetch(`${apiBase}/domains`);
+                return data['hydra:member']?.[0]?.domain || fallbackDomains[0];
+            } catch {
+                return fallbackDomains[Math.floor(Math.random() * fallbackDomains.length)];
+            }
+        }
+
+        async function createDisposableEmail() {
+            const status = document.getElementById('status');
+            const btn = document.getElementById('generate-btn');
+            btn.disabled = true;
+            status.innerHTML = 'Creating secure email...';
+
+            try {
+                const domain = await getDomain();
+                const username = randomStr(10).toLowerCase();
+                emailAddr = `${username}@${domain}`;
+                password = randomStr(16);
+
+                await safeFetch(`${apiBase}/accounts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address: emailAddr, password })
+                });
+
+                const tokenData = await safeFetch(`${apiBase}/token`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address: emailAddr, password })
+                });
+
+                authToken = tokenData.token;
+
+                document.getElementById('email-text').textContent = emailAddr;
+                document.getElementById('email-display').style.display = 'flex';
+                status.textContent = 'Ready! Waiting for emails...';
+
+                clearInterval(refreshTimer);
+                refreshTimer = setInterval(loadInbox, 6000);
+                loadInbox();
+
+            } catch (err) {
+                status.innerHTML = `<br>Please try again.</div>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function loadInbox() {
+            if (!authToken) return;
+
+            const list = document.getElementById('message-list');
+
+            try {
+                const data = await safeFetch(`${apiBase}/messages?page=1&limit=15`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                const messages = data['hydra:member'] || [];
+
+                list.innerHTML = '';
+
+                if (messages.length === 0) {
+                    list.innerHTML = '<div class="no-email">No messages yet. Keep this page open.</div>';
+                    return;
+                }
+
+                messages.forEach(msg => {
+                    const div = document.createElement('div');
+                    div.className = 'message';
+                    div.innerHTML = `
                 <div class="message-header">
                     <div class="from">${msg.from?.address || 'Unknown'}</div>
-                    <div class="date">${new Date(msg.createdAt).toLocaleString([], {dateStyle:'medium', timeStyle:'short'})}</div>
+                    <div class="date">${new Date(msg.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</div>
                 </div>
                 <div class="subject">${msg.subject || '(No subject)'}</div>
-                <div class="preview">${(msg.intro || '').substring(0,120)}${(msg.intro||'').length > 120 ? '...' : ''}</div>
+                <div class="preview">${(msg.intro || '').substring(0, 120)}${(msg.intro || '').length > 120 ? '...' : ''}</div>
             `;
-            div.onclick = () => viewMessage(msg.id);
-            list.appendChild(div);
-        });
-    } catch (err) {
-        if (err.message.includes('401')) {
-            list.innerHTML = '<div class="error-box">Session expired. Generate new email.</div>';
-            clearInterval(refreshTimer);
-        } else {
-            list.innerHTML = `<div class="error-box">Cannot load inbox: ${err.message}</div>`;
-        }
-    }
-}
-
-async function viewMessage(id) {
-    const content = document.getElementById('email-content');
-    content.innerHTML = '<div class="loading">Loading message...</div>';
-    document.getElementById('email-viewer').style.display = 'flex';
-
-    try {
-        const msg = await safeFetch(`${apiBase}/messages/${id}`, {
-            headers: { 'Authorization': `Bearer ${authToken}` }
-        });
-
-        document.getElementById('viewer-from').textContent = msg.from?.address || 'Unknown';
-        document.getElementById('viewer-subject').textContent = msg.subject || '(No subject)';
-        document.getElementById('viewer-date').textContent = new Date(msg.createdAt).toLocaleString();
-
-        let body = '<p style="color:#666;">No content available.</p>';
-
-        if (msg.html && msg.html.length) {
-            body = msg.html.join('\n');
-        } else if (msg.text) {
-            body = `<pre style="white-space:pre-wrap; word-break:break-word;">${msg.text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>`;
+                    div.onclick = () => viewMessage(msg.id);
+                    list.appendChild(div);
+                });
+            } catch (err) {
+                if (err.message.includes('401')) {
+                    list.innerHTML = '<div class="error-box">Session expired. Generate new email.</div>';
+                    clearInterval(refreshTimer);
+                } else {
+                    list.innerHTML = `<div class="error-box">Cannot load inbox: ${err.message}</div>`;
+                }
+            }
         }
 
-        content.innerHTML = body;
-    } catch (err) {
-        content.innerHTML = `<div class="error-box">Cannot load message: ${err.message}</div>`;
-    }
-}
+        async function viewMessage(id) {
+            const content = document.getElementById('email-content');
+            content.innerHTML = '<div class="loading">Loading message...</div>';
+            document.getElementById('email-viewer').style.display = 'flex';
 
-// Event listeners
-document.getElementById('generate-btn').onclick = createDisposableEmail;
+            try {
+                const msg = await safeFetch(`${apiBase}/messages/${id}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
 
-document.getElementById('copy-btn').onclick = () => {
-    if (!emailAddr) return;
-    navigator.clipboard.writeText(emailAddr).then(() => {
-        const btn = document.getElementById('copy-btn');
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = orig, 1800);
-    });
-};
+                document.getElementById('viewer-from').textContent = msg.from?.address || 'Unknown';
+                document.getElementById('viewer-subject').textContent = msg.subject || '(No subject)';
+                document.getElementById('viewer-date').textContent = new Date(msg.createdAt).toLocaleString();
 
-document.getElementById('close-viewer').onclick = () => {
-    document.getElementById('email-viewer').style.display = 'none';
-};
+                let body = '<p style="color:#666;">No content available.</p>';
 
-document.getElementById('refresh-btn').onclick = loadInbox;
+                if (msg.html && msg.html.length) {
+                    body = msg.html.join('\n');
+                } else if (msg.text) {
+                    body = `<pre style="white-space:pre-wrap; word-break:break-word;">${msg.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+                }
 
-// Auto start
-window.addEventListener('DOMContentLoaded', createDisposableEmail);
-</script>
+                content.innerHTML = body;
+            } catch (err) {
+                content.innerHTML = `<div class="error-box">Cannot load message: ${err.message}</div>`;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('generate-btn').onclick = createDisposableEmail;
+
+        document.getElementById('copy-btn').onclick = () => {
+            if (!emailAddr) return;
+            navigator.clipboard.writeText(emailAddr).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = orig, 1800);
+            });
+        };
+
+        document.getElementById('close-viewer').onclick = () => {
+            document.getElementById('email-viewer').style.display = 'none';
+        };
+
+        document.getElementById('refresh-btn').onclick = loadInbox;
+
+        // Auto start
+        window.addEventListener('DOMContentLoaded', createDisposableEmail);
+    </script>
 </body>
+
 </html>
