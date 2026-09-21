@@ -100,6 +100,11 @@
             border: none;
         }
 
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             color: white;
@@ -262,6 +267,14 @@
             margin: 1rem 0;
         }
 
+        .status-error {
+            color: #dc2626;
+        }
+
+        .status-ok {
+            color: #16a34a;
+        }
+
         /* ===============================
    EMAIL CONTENT RESPONSIVE FIX
 =============================== */
@@ -355,7 +368,7 @@
                 <button class="refresh-btn" id="refresh-btn">↻ Refresh</button>
             </div>
             <div id="message-list" class="message-list">
-                <div class="no-email">Generating your disposable email...</div>
+                <div class="no-email">Click "Generate New Disposable Email" to start.</div>
             </div>
         </div>
     </div>
@@ -381,77 +394,122 @@
         let authToken = '';
         let refreshTimer;
 
-        const randomStr = len => Math.random().toString(36).substring(2, len + 2);
-
-        const fallbackDomains = ['virgilian.com', 'examplemail.org', 'tempmail.run'];
+        const randomStr = len => {
+            let s = '';
+            while (s.length < len) s += Math.random().toString(36).substring(2);
+            return s.substring(0, len);
+        };
 
         async function safeFetch(url, options = {}) {
+            let res;
             try {
-                const res = await fetch(url, options);
-                if (!res.ok) {
-                    let text = await res.text().catch(() => '');
-                    throw new Error(`API ${res.status}: ${text || res.statusText}`);
-                }
-                const text = await res.text();
-                if (!text.trim()) throw new Error('Empty response from server');
-                try {
-                    return JSON.parse(text);
-                } catch {
-                    throw new Error('Server returned invalid data');
-                }
+                res = await fetch(url, options);
             } catch (err) {
-                throw new Error(err.message.includes('fetch') ? 'Network error - check internet' : err.message);
+                throw new Error('Network error — check your internet connection.');
+            }
+            let text = '';
+            try {
+                text = await res.text();
+            } catch (_) { /* ignore */ }
+
+            if (!res.ok) {
+                let msg = `Request failed (${res.status})`;
+                try {
+                    const parsed = JSON.parse(text);
+                    msg = parsed['hydra:description'] || parsed.detail || parsed.message || msg;
+                } catch (_) { /* text wasn't JSON, keep default msg */ }
+                throw new Error(msg);
+            }
+
+            if (!text.trim()) return {};
+            try {
+                return JSON.parse(text);
+            } catch {
+                throw new Error('Server returned invalid data.');
             }
         }
 
+        // Real, currently-active mail.tm domains only — never invent fake ones,
+        // account creation will fail if the domain isn't actually registered with mail.tm.
         async function getDomain() {
-            try {
-                const data = await safeFetch(`${apiBase}/domains`);
-                return data['hydra:member']?.[0]?.domain || fallbackDomains[0];
-            } catch {
-                return fallbackDomains[Math.floor(Math.random() * fallbackDomains.length)];
+            const data = await safeFetch(`${apiBase}/domains?page=1`, {
+                headers: { 'Accept': 'application/ld+json' }
+            });
+            const domains = data['hydra:member'] || [];
+            const active = domains.find(d => d.isActive !== false) || domains[0];
+            if (!active || !active.domain) {
+                throw new Error('No available mail domains right now. Please try again in a moment.');
             }
+            return active.domain;
+        }
+
+        function setStatus(msg, type) {
+            const status = document.getElementById('status');
+            status.textContent = msg;
+            status.className = type === 'error' ? 'status-error' : (type === 'ok' ? 'status-ok' : '');
         }
 
         async function createDisposableEmail() {
-            const status = document.getElementById('status');
             const btn = document.getElementById('generate-btn');
             btn.disabled = true;
-            status.innerHTML = 'Creating secure email...';
+            setStatus('Creating secure email...');
+            clearInterval(refreshTimer);
+            document.getElementById('email-display').style.display = 'none';
+            document.getElementById('message-list').innerHTML = '<div class="no-email">Setting up your inbox...</div>';
 
-            try {
-                const domain = await getDomain();
+            const domain = await (async () => {
+                try {
+                    return await getDomain();
+                } catch (err) {
+                    setStatus(`Could not fetch a mail domain: ${err.message}`, 'error');
+                    return null;
+                }
+            })();
+            if (!domain) { btn.disabled = false; return; }
+
+            // Try a couple of times in case of a rare username collision (HTTP 422).
+            let lastErr = null;
+            for (let attempt = 0; attempt < 3; attempt++) {
                 const username = randomStr(10).toLowerCase();
-                emailAddr = `${username}@${domain}`;
-                password = randomStr(16);
+                const candidateAddr = `${username}@${domain}`;
+                const candidatePassword = randomStr(16);
+                try {
+                    await safeFetch(`${apiBase}/accounts`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ address: candidateAddr, password: candidatePassword })
+                    });
 
-                await safeFetch(`${apiBase}/accounts`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ address: emailAddr, password })
-                });
+                    const tokenData = await safeFetch(`${apiBase}/token`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ address: candidateAddr, password: candidatePassword })
+                    });
 
-                const tokenData = await safeFetch(`${apiBase}/token`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ address: emailAddr, password })
-                });
-
-                authToken = tokenData.token;
-
-                document.getElementById('email-text').textContent = emailAddr;
-                document.getElementById('email-display').style.display = 'flex';
-                status.textContent = 'Ready! Waiting for emails...';
-
-                clearInterval(refreshTimer);
-                refreshTimer = setInterval(loadInbox, 6000);
-                loadInbox();
-
-            } catch (err) {
-                status.innerHTML = `<br>Please try again.</div>`;
-            } finally {
-                btn.disabled = false;
+                    emailAddr = candidateAddr;
+                    password = candidatePassword;
+                    authToken = tokenData.token;
+                    lastErr = null;
+                    break;
+                } catch (err) {
+                    lastErr = err;
+                }
             }
+
+            if (lastErr) {
+                setStatus(`Could not create an inbox: ${lastErr.message}`, 'error');
+                document.getElementById('message-list').innerHTML = `<div class="error-box">${lastErr.message}</div>`;
+                btn.disabled = false;
+                return;
+            }
+
+            document.getElementById('email-text').textContent = emailAddr;
+            document.getElementById('email-display').style.display = 'flex';
+            setStatus('Ready! Waiting for emails...', 'ok');
+
+            refreshTimer = setInterval(loadInbox, 6000);
+            loadInbox();
+            btn.disabled = false;
         }
 
         async function loadInbox() {
@@ -460,8 +518,11 @@
             const list = document.getElementById('message-list');
 
             try {
-                const data = await safeFetch(`${apiBase}/messages?page=1&limit=15`, {
-                    headers: { 'Authorization': `Bearer ${authToken}` }
+                const data = await safeFetch(`${apiBase}/messages?page=1`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Accept': 'application/ld+json'
+                    }
                 });
 
                 const messages = data['hydra:member'] || [];
@@ -476,20 +537,27 @@
                 messages.forEach(msg => {
                     const div = document.createElement('div');
                     div.className = 'message';
+                    const fromAddr = (msg.from && msg.from.address) || 'Unknown';
+                    const subject = msg.subject || '(No subject)';
+                    const intro = (msg.intro || '');
+                    const preview = intro.substring(0, 120) + (intro.length > 120 ? '...' : '');
                     div.innerHTML = `
                 <div class="message-header">
-                    <div class="from">${msg.from?.address || 'Unknown'}</div>
+                    <div class="from"></div>
                     <div class="date">${new Date(msg.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</div>
                 </div>
-                <div class="subject">${msg.subject || '(No subject)'}</div>
-                <div class="preview">${(msg.intro || '').substring(0, 120)}${(msg.intro || '').length > 120 ? '...' : ''}</div>
+                <div class="subject"></div>
+                <div class="preview"></div>
             `;
+                    div.querySelector('.from').textContent = fromAddr;
+                    div.querySelector('.subject').textContent = subject;
+                    div.querySelector('.preview').textContent = preview;
                     div.onclick = () => viewMessage(msg.id);
                     list.appendChild(div);
                 });
             } catch (err) {
                 if (err.message.includes('401')) {
-                    list.innerHTML = '<div class="error-box">Session expired. Generate new email.</div>';
+                    list.innerHTML = '<div class="error-box">Session expired. Generate a new email.</div>';
                     clearInterval(refreshTimer);
                 } else {
                     list.innerHTML = `<div class="error-box">Cannot load inbox: ${err.message}</div>`;
@@ -504,22 +572,29 @@
 
             try {
                 const msg = await safeFetch(`${apiBase}/messages/${id}`, {
-                    headers: { 'Authorization': `Bearer ${authToken}` }
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Accept': 'application/ld+json'
+                    }
                 });
 
-                document.getElementById('viewer-from').textContent = msg.from?.address || 'Unknown';
+                document.getElementById('viewer-from').textContent = (msg.from && msg.from.address) || 'Unknown';
                 document.getElementById('viewer-subject').textContent = msg.subject || '(No subject)';
                 document.getElementById('viewer-date').textContent = new Date(msg.createdAt).toLocaleString();
 
-                let body = '<p style="color:#666;">No content available.</p>';
-
                 if (msg.html && msg.html.length) {
-                    body = msg.html.join('\n');
+                    // mail.tm returns sanitized HTML for the message body.
+                    content.innerHTML = msg.html.join('\n');
                 } else if (msg.text) {
-                    body = `<pre style="white-space:pre-wrap; word-break:break-word;">${msg.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+                    const pre = document.createElement('pre');
+                    pre.style.whiteSpace = 'pre-wrap';
+                    pre.style.wordBreak = 'break-word';
+                    pre.textContent = msg.text;
+                    content.innerHTML = '';
+                    content.appendChild(pre);
+                } else {
+                    content.innerHTML = '<p style="color:#666;">No content available.</p>';
                 }
-
-                content.innerHTML = body;
             } catch (err) {
                 content.innerHTML = `<div class="error-box">Cannot load message: ${err.message}</div>`;
             }
